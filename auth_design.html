@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Lumina AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.292.0/lucide.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #030712; color: #f8fafc; overflow: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .rounded-lumina { border-radius: 2rem; }
+        .glow-indigo { box-shadow: 0 0 40px rgba(99, 102, 241, 0.1); }
+        
+        .role-card { transition: all 0.3s ease; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .role-card:hover { border-color: #6366f1; background: rgba(99, 102, 241, 0.05); transform: translateY(-2px); }
+        .role-card.active { border-color: #6366f1; background: rgba(99, 102, 241, 0.1); box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+
+        .bg-mesh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        input { background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+        input:focus { border-color: #6366f1 !important; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important; outline: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen px-6">
+    
+    <div class="bg-mesh"></div>
+
+    <div class="w-full max-w-md space-y-8">
+        
+        <!-- LOGO -->
+        <div class="flex flex-col items-center space-y-4">
+            <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center glow-indigo rotate-6 transform hover:rotate-0 transition-transform duration-500">
+                <i data-lucide="cpu" class="text-white w-8 h-8"></i>
+            </div>
+            <div class="text-center">
+                <h1 class="text-3xl font-extrabold tracking-tighter uppercase">Lumina <span class="text-indigo-500">AI</span></h1>
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Intelligence Center Access</p>
+            </div>
+        </div>
+
+        <!-- AUTH CARD -->
+        <div class="glass p-8 rounded-lumina shadow-2xl space-y-8">
+            
+            <!-- ROLE SELECTOR -->
+            <div class="space-y-3">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Sélectionnez votre rôle</p>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="role-card active p-3 rounded-2xl text-center flex flex-col items-center gap-2">
+                        <i data-lucide="user-search" class="w-4 h-4 text-indigo-400"></i>
+                        <span class="text-[10px] font-bold uppercase">Recruteur</span>
+                    </div>
+                    <div class="role-card p-3 rounded-2xl text-center flex flex-col items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-[10px] font-bold uppercase">RH Manager</span>
+                    </div>
+                    <div class="role-card p-3 rounded-2xl text-center flex flex-col items-center gap-2">
+                        <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-[10px] font-bold uppercase">Admin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form class="space-y-5">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Email Professionnel</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-4 top-3.5 w-4 h-4 text-slate-500"></i>
+                        <input type="email" placeholder="sarah.j@lumina.ai" class="w-full h-12 rounded-2xl px-12 text-sm text-white placeholder:text-slate-600 transition-all">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center px-1">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Mot de passe</label>
+                        <a href="#" class="text-[10px] font-bold text-indigo-400 hover:underline tracking-tighter">Oublié ?</a>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-4 top-3.5 w-4 h-4 text-slate-500"></i>
+                        <input type="password" placeholder="••••••••" class="w-full h-12 rounded-2xl px-12 text-sm text-white placeholder:text-slate-600 transition-all">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full h-12 bg-indigo-600 hover:bg-indigo-500 rounded-2xl text-sm font-bold glow-indigo transition-all flex items-center justify-center gap-2 mt-4">
+                    Se connecter <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <!-- FOOTER -->
+            <div class="pt-4 text-center border-t border-white/5">
+                <p class="text-xs text-slate-500">
+                    Pas encore de compte ? 
+                    <a href="#" class="text-white font-bold hover:text-indigo-400 transition-colors ml-1">Contacter l'Admin</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- SECURITY TAG -->
+        <div class="flex items-center justify-center gap-2 opacity-50">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Connexion sécurisée par Lumina Neural v2</span>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
